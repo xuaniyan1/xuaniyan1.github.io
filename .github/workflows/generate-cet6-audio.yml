@@ -1,0 +1,42 @@
+name: Generate CET-6 pronunciation audio
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "sample = 8 test words; all = resume/generate all 1630 words"
+        required: true
+        type: choice
+        options: [sample, all]
+        default: sample
+permissions:
+  contents: write
+concurrency:
+  group: cet6-audio-generation
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate Gemini TTS WAV files
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/generate_cet6_audio.py --mode "${{ inputs.mode }}"
+      - name: Commit generated audio and manifest
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cet6/audio
+          if git diff --cached --quiet; then
+            echo "No generated audio files to commit."
+          else
+            git commit -m "Add generated CET-6 pronunciation audio"
+            git push
+          fi
