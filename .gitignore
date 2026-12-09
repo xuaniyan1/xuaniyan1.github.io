@@ -5,3 +5,5 @@ vendor/
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
 *.base
+
+/cet6/pronunciation/

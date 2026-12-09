@@ -24,6 +24,33 @@ jobs:
           node-version: 20
       - name: Validate BUAA question bank
         run: node scripts/validate-question-bank.mjs
+      - name: Restore generated CET-6 audio
+        id: cet6-audio
+        uses: actions/cache@v4
+        with:
+          path: cet6/pronunciation
+          key: ${{ runner.os }}-cet6-audio-${{ hashFiles('cet6/words.json', 'scripts/generate-cet6-pronunciations.py') }}
+      - uses: actions/setup-python@v5
+        if: steps.cet6-audio.outputs.cache-hit != 'true'
+        with:
+          python-version: "3.12"
+      - name: Generate CET-6 pronunciation
+        if: steps.cet6-audio.outputs.cache-hit != 'true'
+        run: |
+          model_dir="$RUNNER_TEMP/cet6-kokoro"
+          mkdir -p "$model_dir"
+          base="https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0"
+          curl -fLS --retry 4 -o "$model_dir/kokoro-v1.0.onnx" "$base/kokoro-v1.0.onnx"
+          curl -fLS --retry 4 -o "$model_dir/voices-v1.0.bin" "$base/voices-v1.0.bin"
+          (
+            cd "$model_dir"
+            sha256sum --check <<'HASHES'
+          7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5  kokoro-v1.0.onnx
+          bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  voices-v1.0.bin
+          HASHES
+          )
+          python -m pip install kokoro-onnx==0.6.1 lameenc==1.9.0 onnxruntime==1.32.0
+          python scripts/generate-cet6-pronunciations.py "$model_dir" --workers 4
       - uses: actions/configure-pages@v5
       - uses: actions/jekyll-build-pages@v1
         with:
