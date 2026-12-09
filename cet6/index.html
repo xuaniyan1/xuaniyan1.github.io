@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>六级词汇 · 听背单词本</title><style>body{font:16px system-ui,sans-serif;background:#f3f5f8;color:#172334;margin:0}main{max-width:760px;margin:auto;padding:20px}h1{font-size:25px;margin-bottom:4px}small,.ipa{color:#607084}.panel,.word{background:white;border:1px solid #dbe2ea;border-radius:14px;padding:16px;margin:12px 0}button,select,input{font:inherit;padding:10px;border:1px solid #b9c6d4;border-radius:9px;background:white;color:#172334}button{cursor:pointer}button.primary{background:#174e80;color:white;border:0} .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.word{display:flex;gap:12px;align-items:center}.word>div{flex:1}.word strong{font-size:20px}.word.active{border:2px solid #174e80;background:#eaf3ff}.meaning{margin-top:5px}.hidden .meaning{visibility:hidden}.sticky{position:sticky;top:0;z-index:1;box-shadow:0 3px 12px #0001}#status{font-size:14px;color:#174e80} label{font-size:14px}
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>六级词汇 · 听背单词本</title><style>body{font:16px system-ui,sans-serif;background:#f3f5f8;color:#172334;margin:0}main{max-width:760px;margin:auto;padding:20px}h1{font-size:25px;margin-bottom:4px}small,.ipa{color:#607084}.panel,.word{background:white;border:1px solid #dbe2ea;border-radius:14px;padding:16px;margin:12px 0}button,select,input{font:inherit;padding:10px;border:1px solid #b9c6d4;border-radius:9px;background:white;color:#172334}button{cursor:pointer}button.primary{background:#174e80;color:white;border:0} .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.word{display:flex;gap:12px;align-items:center}.word>div{flex:1}.word strong{font-size:20px;cursor:pointer}.word.active{border:2px solid #174e80;background:#eaf3ff}.meaning{margin-top:5px}.hidden .meaning{visibility:hidden}.sticky{position:sticky;top:0;z-index:1;box-shadow:0 3px 12px #0001}#status{font-size:14px;color:#174e80} label{font-size:14px}
 .playback-controls{margin:0 0 8px}
 .playback-controls select{min-width:0}
 #settings summary{width:fit-content;cursor:pointer;padding:6px 0;font-size:14px;font-weight:600;color:#174e80}
@@ -25,7 +25,7 @@ function selectWord(row){
     else sessionStorage.removeItem(progressKey);
   }catch{}
 }
-let activeAudio=null, cancelAudio=null;const recordingCache=new Map();const pronunciationIds=new Map(data.map((row,index)=>[row[1],index+1]));const pronunciationPlayer=new Audio();const pronunciationPreload=new Audio();pronunciationPreload.preload="auto";const synth=window.speechSynthesis;for(let i=1;i<=1210;i+=50){let o=document.createElement('option');o.value=i;o.textContent=`第 ${Math.ceil(i/50)} 组 · ${i}–${Math.min(i+49,1210)}`;$('group').append(o)}function stop(){token++;activeScope=null;if(cancelAudio)cancelAudio();if(activeAudio)activeAudio.pause();$("audioSource").replaceChildren();if(synth)synth.cancel();document.querySelectorAll('.active').forEach(x=>x.classList.remove('active'));$('status').textContent=selectedWord?`已停止 · 可从 ${selectedWord[1]} 继续`:'已停止'}function groupStart(row){return Math.floor((row[0]-1)/50)*50+1}function renderGroup(start){$('group').value=start;current=data.filter(r=>r[0]>=start&&r[0]<start+50&&(!$('mainOnly').checked||r[4]));$('list').replaceChildren();for(let i=0;i<current.length;i++){let r=current[i],el=document.createElement('div');el.className='word';let body=document.createElement('div');let title=document.createElement('strong');title.textContent=(r[4]?r[0]+'. ':'↳ ')+r[1];let ipa=document.createElement('div');ipa.className='ipa';ipa.textContent='['+r[2]+']';let m=document.createElement('div');m.className='meaning';m.textContent=r[3];body.append(title,ipa,m);let b=document.createElement('button');b.textContent='▶';b.setAttribute('aria-label','朗读 '+r[1]);b.onclick=()=>run(activeScope||'single',r);let link=document.createElement("a");link.href="https://dictionary.cambridge.org/pronunciation/english/"+encodeURIComponent(r[1]);link.target="_blank";link.rel="noopener noreferrer";link.textContent="词典发音";link.style.fontSize="13px";body.append(link);el.append(body,b);$('list').append(el)}}function render(){stop();renderGroup(+$('group').value);$('status').textContent=current.includes(selectedWord)?`可从 ${selectedWord[1]} 继续`:`本组 ${current.length} 个词，点击播放`;}function systemSpeak(text,lang,t){return new Promise(resolve=>{if(t!==token||!synth)return resolve(false);let u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=lang==="zh-CN"?0.9:+$("rate").value;let voices=synth.getVoices();let v=(lang!=="zh-CN"&&voices.find(v=>v.voiceURI===$("voice").value&&v.lang===lang))||voices.find(v=>v.lang===lang&&/natural|premium|enhanced|google/i.test(v.name))||voices.find(v=>v.lang===lang)||voices.find(v=>v.lang.startsWith(lang.split("-")[0]));if(v)u.voice=v;u.onend=()=>resolve(t===token);u.onerror=e=>{if(t===token)$('status').textContent='语音播放失败，请使用支持朗读的浏览器或安装对应系统语音。';resolve(false)};synth.speak(u)})}function loadVoices(){let sel=$("voice"),old=sel.value;sel.replaceChildren(new Option("自动选择", ""));if(!synth)return;for(const v of synth.getVoices().filter(v=>v.lang===$("accent").value))sel.add(new Option(v.name,v.voiceURI));if([...sel.options].some(o=>o.value===old))sel.value=old;}$("accent").onchange=()=>{stop();loadVoices()};if(synth){synth.addEventListener("voiceschanged",loadVoices);loadVoices()}function timeoutFetch(url,ms=6000){let c=new AbortController(),timer=setTimeout(()=>c.abort(),ms);return fetch(url,{signal:c.signal}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).finally(()=>clearTimeout(timer))}
+let activeAudio=null, cancelAudio=null;const recordingCache=new Map();const pronunciationIds=new Map(data.map((row,index)=>[row[1],index+1]));const pronunciationPlayer=new Audio();const pronunciationPreload=new Audio();pronunciationPreload.preload="auto";const synth=window.speechSynthesis;for(let i=1;i<=1210;i+=50){let o=document.createElement('option');o.value=i;o.textContent=`第 ${Math.ceil(i/50)} 组 · ${i}–${Math.min(i+49,1210)}`;$('group').append(o)}function stop(){token++;activeScope=null;if(cancelAudio)cancelAudio();if(activeAudio)activeAudio.pause();$("audioSource").replaceChildren();if(synth)synth.cancel();document.querySelectorAll('.active').forEach(x=>x.classList.remove('active'));$('status').textContent=selectedWord?`已停止 · 可从 ${selectedWord[1]} 继续`:'已停止'}function groupStart(row){return Math.floor((row[0]-1)/50)*50+1}function renderGroup(start){$('group').value=start;current=data.filter(r=>r[0]>=start&&r[0]<start+50&&(!$('mainOnly').checked||r[4]));$('list').replaceChildren();for(let i=0;i<current.length;i++){let r=current[i],el=document.createElement('div');el.className='word';let body=document.createElement('div');let title=document.createElement('strong');title.textContent=(r[4]?r[0]+'. ':'↳ ')+r[1];let ipa=document.createElement('div');ipa.className='ipa';ipa.textContent='['+r[2]+']';let m=document.createElement('div');m.className='meaning';m.textContent=r[3];body.append(title,ipa,m);let b=document.createElement('button');b.textContent='▶';b.setAttribute('aria-label','朗读 '+r[1]);const playWord=()=>run(activeScope||'single',r);b.onclick=playWord;title.onclick=playWord;let link=document.createElement("a");link.href="https://dictionary.cambridge.org/pronunciation/english/"+encodeURIComponent(r[1]);link.target="_blank";link.rel="noopener noreferrer";link.textContent="词典发音";link.style.fontSize="13px";body.append(link);el.append(body,b);$('list').append(el)}}function render(){stop();renderGroup(+$('group').value);$('status').textContent=current.includes(selectedWord)?`可从 ${selectedWord[1]} 继续`:`本组 ${current.length} 个词，点击播放`;}function systemSpeak(text,lang,t){return new Promise(resolve=>{if(t!==token||!synth)return resolve(false);let u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=lang==="zh-CN"?0.9:+$("rate").value;let voices=synth.getVoices();let v=(lang!=="zh-CN"&&voices.find(v=>v.voiceURI===$("voice").value&&v.lang===lang))||voices.find(v=>v.lang===lang&&/natural|premium|enhanced|google/i.test(v.name))||voices.find(v=>v.lang===lang)||voices.find(v=>v.lang.startsWith(lang.split("-")[0]));if(v)u.voice=v;u.onend=()=>resolve(t===token);u.onerror=e=>{if(t===token)$('status').textContent='语音播放失败，请使用支持朗读的浏览器或安装对应系统语音。';resolve(false)};synth.speak(u)})}function loadVoices(){let sel=$("voice"),old=sel.value;sel.replaceChildren(new Option("自动选择", ""));if(!synth)return;for(const v of synth.getVoices().filter(v=>v.lang===$("accent").value))sel.add(new Option(v.name,v.voiceURI));if([...sel.options].some(o=>o.value===old))sel.value=old;}$("accent").onchange=()=>{stop();loadVoices()};if(synth){synth.addEventListener("voiceschanged",loadVoices);loadVoices()}function timeoutFetch(url,ms=6000){let c=new AbortController(),timer=setTimeout(()=>c.abort(),ms);return fetch(url,{signal:c.signal}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).finally(()=>clearTimeout(timer))}
 function accentOf(p){let x=(p.audio||"")+" "+(p.sourceUrl||"");try{x=decodeURIComponent(x)}catch{};if(/(?:^|[-_/ ])(?:uk|gb|british)(?:[-_. /]|$)/i.test(x))return "en-GB";if(/(?:^|[-_/ ])(?:us|american)(?:[-_. /]|$)/i.test(x))return "en-US";if(/(?:^|[-_/ ])au(?:[-_. /]|$)/i.test(x))return "en-AU";return ""}
 async function findRecordings(word,lang){let key=word.toLowerCase();if(!recordingCache.has(key)){let promise=(async()=>{let entries=await timeoutFetch("https://api.dictionaryapi.dev/api/v2/entries/en/"+encodeURIComponent(key));return entries.flatMap(e=>e.phonetics||[]).filter(p=>{try{return p.audio&&new URL(p.audio,"https://api.dictionaryapi.dev").protocol==="https:"&&p.sourceUrl&&new URL(p.sourceUrl).hostname==="commons.wikimedia.org"&&p.license&&/^(CC BY(?:-SA)?(?: [0-9.]+)?|CC0(?: 1.0)?|Public Domain)$/i.test(p.license.name||"")}catch{return false}})})();recordingCache.set(key,promise);promise.catch(()=>recordingCache.delete(key))}let all=await recordingCache.get(key);return all.filter(p=>accentOf(p)===lang).concat(all.filter(p=>accentOf(p)==="" ),all.filter(p=>accentOf(p)!==lang&&accentOf(p)!==""))}
 function showRecording(p,lang){let box=$("audioSource");box.replaceChildren(document.createTextNode("录音 · "+({ "en-GB":"英式","en-US":"美式","en-AU":"澳式"}[accentOf(p)]||"口音未标注")+" · "));let link=document.createElement("a");link.href=p.sourceUrl;link.target="_blank";link.rel="noopener noreferrer";link.textContent="作者与来源";box.append(link,document.createTextNode(" · "));let lic=document.createElement("a");lic.textContent=p.license.name;try{let u=new URL(p.license.url);if(u.protocol==="https:"||u.protocol==="http:")lic.href=u.href}catch{};lic.target="_blank";lic.rel="noopener noreferrer";box.append(lic)}
@@ -99,14 +99,13 @@ async function run(scope,rowToPlay=selectedWord){
   }
 
   const wholeBook=scope==="all";
-  const continuous=scope!=="single";
   if(wholeBook){
     $("mainOnly").checked=false;
     renderGroup(groupStart(rowToPlay||data[0]));
   }
   const queue=wholeBook?data:current;
   let start=Math.max(0,queue.indexOf(rowToPlay));
-  activeScope=continuous?scope:null;
+  activeScope=scope;
   try{
     do{
       for(let i=start;i<queue.length;i++){
@@ -117,14 +116,14 @@ async function run(scope,rowToPlay=selectedWord){
         const card=$("list").children[wholeBook?current.indexOf(row):i];
         $("list").querySelector(".active")?.classList.remove("active");
         card.classList.add("active");
-        if(continuous) card.scrollIntoView({block:"center",behavior:"smooth"});
+        if(activeScope!=="single") card.scrollIntoView({block:"center",behavior:"smooth"});
         const lang=$("accent").value;
         const repeats=+$("repeat").value;
         const gap=+$("gap").value;
         $("status").textContent=`${wholeBook?"全书朗读":"正在朗读"} ${i+1}/${queue.length} · ${row[1]}`;
 
         const first=speak(row[1],lang,t);
-        if(continuous&&$("sourceMode").value==="ai") preloadStaticAudio(queue[i+1]?.[1],lang);
+        if(activeScope!=="single"&&$("sourceMode").value==="ai") preloadStaticAudio(queue[i+1]?.[1],lang);
         if(!await first) return;
         await wait(gap);
         if(t!==token) return;
@@ -137,12 +136,12 @@ async function run(scope,rowToPlay=selectedWord){
           if(t!==token||!await speak(row[1],lang,t)) return;
           await wait(gap);
         }
-        if(!continuous) break;
+        if(activeScope==="single") break;
       }
       start=0;
-    }while(scope==="group"&&$("loop").checked&&t===token);
+    }while(t===token&&activeScope==="group"&&$("loop").checked);
     if(t===token){
-      if(continuous) selectWord(null);
+      if(activeScope!=="single") selectWord(null);
       $("status").textContent=wholeBook?"全书朗读完成":"朗读完成";
     }
   }finally{
@@ -155,12 +154,19 @@ $("group").onchange=()=>{
   const scope=activeScope;
   renderGroup(+$("group").value);
   selectWord(current[0]);
-  if(scope) run(scope,selectedWord);
+  if(scope==="group"||scope==="all") run(scope,selectedWord);
   else render();
 };
 $("mainOnly").onchange=render;
 $("hide").onchange=()=> $("list").classList.toggle("hidden",$("hide").checked);
-$("play").onclick=()=>run("group");
+$("play").onclick=()=>{
+  if(activeScope==="group") return;
+  if(activeScope==="single"){
+    activeScope="group";
+    return;
+  }
+  run("group");
+};
 $("playAll").onclick=()=>run("all");
 $("stop").onclick=stop;
 if(selectedWord) $("group").value=groupStart(selectedWord);
