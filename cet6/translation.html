@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>翻译速记 · 六级词汇</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:820px;background:#f3f6fa;color:#162e49;font:16px/1.5 system-ui,sans-serif;padding:20px 14px 60px}a{color:#205789;text-decoration:none;font-size:14px}h1{font-size:26px;margin:16px 0 4px}small,#info{color:#526981;font-size:14px}nav,section{display:flex;gap:6px;margin:9px 0}header{position:sticky;top:0;background:#f3f6fa;padding:3px 0 9px;z-index:1}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #d2deea;border-radius:10px;cursor:pointer;min-height:40px;padding:7px 11px}nav button{flex:1;padding:6px 0}button.on{background:#174e80;color:white;border-color:#174e80}input,select{min-width:0;flex:1;width:0}input{cursor:text}h2{font-size:16px;margin:17px 2px 9px;color:#26557c}article{display:flex;align-items:center;background:white;border-radius:12px;margin:6px 0;border:1px solid #e0e8f1;padding:5px 8px}article button{border:0}article button:first-child{flex:1;display:grid;grid-template-columns:40% 60%;text-align:left;align-items:center;padding:8px}b{font-weight:550;padding-right:10px}em{font:500 17px/1.4 system-ui;color:#174e80;overflow-wrap:anywhere}.star{font-size:23px;color:#678}.star[aria-pressed=true]{color:#bc6800}.hidden{font-size:14px;color:#59748a}button:hover{background-color:#e2effa;color:#174e80}#info{display:flex;justify-content:space-between;align-items:center}#info button{font-size:14px;padding:5px 9px;min-height:34px}mark{background:#deefe9;color:#126650;border-radius:5px;padding:3px 7px;font-size:12px}
+@media(max-width:560px){body{padding:13px 10px 60px}nav{gap:4px}nav button,section>*{font-size:14px}article button:first-child{grid-template-columns:1fr;gap:3px}b{font-size:15px}section>*{padding:6px}h1{font-size:23px}}
+</style>
+<a href="./">← 听背单词本</a>
+<h1>六级翻译速记 <mark>汉译英</mark></h1>
+<small id="total"></small>
+<header><nav></nav>
+<section><select id="topic" aria-label="选择专题"></select><input id="q" type="search" placeholder="搜中文或英文" aria-label="在当前分类中搜索"></section>
+<div id="info"><span id="count"></span><button id="hide">遮住英文</button><button id="fav">☆ 只看收藏</button></div></header>
+<main></main>
+<script>
+const raw=`动词 政策与执行
+制定政策 formulate policies
+制订计划 draw up a plan
+实施政策 implement a policy
+执行、开展项目 carry out a project
+落实计划 put a plan into practice
+颁布法律 promulgate laws
+制定、通过法律 enact laws
+强制执行法规 enforce regulations
+出台新政策 introduce new policies
+采取措施 take measures
+采用新方法 adopt new methods
+建立体系 establish a system
+发起活动 launch a campaign
+规定…… stipulate that …
+规范市场 regulate the market
+监督运营 supervise operations
+确保安全 ensure safety
+保障人民权益 safeguard people's rights
+批准提案 approve a proposal
+修订法规 revise regulations
+动词 推动与发展
+促进发展 promote development
+推动增长 drive growth
+推进改革 advance reforms
+加快进程 accelerate the process
+刺激消费 stimulate consumption
+带动增长 spur growth
+鼓励创新 encourage innovation
+支持研究 support research
+培育合作精神 foster a spirit of cooperation
+培养人才 cultivate talent
+加强合作 strengthen cooperation
+增强信心 enhance confidence
+提高效率、改善生活 improve efficiency / improve lives
+提升销量 boost sales
+扩大生产 expand production
+延伸网络 extend the network
+丰富生活 enrich people's lives
+深化改革 deepen reforms
+完善体系 improve the system
+优化流程 optimize processes
+巩固成果 consolidate gains
+振兴农村 revitalize rural areas
+改革教育体系 reform the education system
+转变经济结构 transform the structure of the economy
+升级设备 upgrade equipment
+创新 innovate
+普及科学知识 popularize science
+推广新技术 promote new technologies
+传播知识 spread knowledge
+繁荣发展 flourish
+动词 问题与成果
+解决问题 solve a problem / address an issue
+应对挑战 cope with challenges
+克服困难 overcome difficulties
+缓解压力 ease pressure / alleviate stress
+减轻负担 relieve the burden
+减少浪费 reduce waste
+消除贫困 eliminate poverty
+防止污染 prevent pollution
+避免延误 avoid delays
+限制使用 restrict the use of …
+满足需求 meet demand
+实现目标 achieve a goal
+获得支持 gain support
+取得成功 achieve success
+为……作贡献 contribute to …
+受益于 benefit from …
+使居民受益 benefit residents
+使人们能够做某事 enable people to do something
+使交流更便利 facilitate communication
+适应变化 adapt to change
+依赖进口 rely on imports
+充分利用 make full use of …
+充分发挥潜力 make the most of one's potential
+保护环境 protect the environment
+保存、保护遗产 preserve heritage
+动词 历史与介绍
+起源于 originate from …
+追溯到 date back to …
+位于 be located in …
+占地 cover an area of …
+由……组成 consist of …
+包含 include / contain
+涉及 involve
+反映 reflect
+体现 embody
+代表 represent
+象征 symbolize
+展示 display
+展现 demonstrate
+吸引 attract
+享有盛誉 enjoy a high reputation
+受到……欢迎 be popular with …
+以……闻名 be famous for …
+被视为 be regarded as …
+被誉为 be hailed as …
+传承 pass down
+继承 inherit
+保留 retain
+纪念 commemorate
+经历变化 undergo changes
+见证 witness
+名词 政策与社会
+政策 policy
+措施 measure
+战略 strategy
+规划 plan
+制度、体系 system
+机制 mechanism
+法规 regulation
+标准 standard
+改革 reform
+开放 opening-up
+建设 construction
+发展 development
+成就 achievement
+进步 progress
+贡献 contribution
+影响 impact
+需求 demand
+供应 supply
+挑战 challenge
+机遇 opportunity
+民生 people's livelihoods
+福利 welfare
+居民 resident
+人口 population
+生活水平 living standards
+生活质量 quality of life
+公共服务 public services
+社会保障 social security
+名词 经济与科技
+产业 industry
+农业 agriculture
+制造业 manufacturing
+服务业 service sector
+企业 enterprise
+市场 market
+投资 investment
+消费 consumption
+收入 income
+就业 employment
+贸易 trade
+出口 export
+生产力 productivity
+效率 efficiency
+经济增长 economic growth
+经济发展 economic development
+基础设施 infrastructure
+交通运输 transportation
+技术 technology
+创新 innovation
+突破 breakthrough
+应用 application
+研发 research and development
+人工智能 artificial intelligence
+电子商务 e-commerce
+数字经济 digital economy
+物流 logistics
+平台 platform
+设备 equipment
+设施 facilities
+名词 环境与工程
+资源 resources
+能源 energy
+环境 environment
+生态系统 ecosystem
+污染 pollution
+排放 emissions
+环境保护 environmental protection
+气候变化 climate change
+可再生能源 renewable energy
+清洁能源 clean energy
+太阳能 solar energy
+风能 wind power
+电力 electricity
+电网 power grid
+水资源 water resources
+水利工程 water conservancy project
+工程、项目 project
+网络 network
+短缺 shortage
+分布 distribution
+利用 utilization
+回收利用 recycling
+名词 文化与教育
+文化遗产 cultural heritage
+文明 civilization
+传统 tradition
+习俗 custom
+特色 feature
+特征 characteristic
+价值观 values
+智慧 wisdom
+精神 spirit
+象征 symbol
+意义 significance
+交流 exchange
+合作 cooperation
+融合 integration
+教育 education
+知识 knowledge
+技能 skills
+人才 talent
+医疗 healthcare
+医疗资源 medical resources
+建筑（艺术） architecture
+景点 tourist attraction
+朝代 dynasty
+节日 festival
+形容词 程度与规模
+显著的 significant
+巨大的 enormous
+重大的 major
+重要的 important
+至关重要的 crucial
+必不可少的 essential
+不可或缺的 indispensable
+根本的 fundamental
+主要的 primary
+核心的 central
+广泛流行的 widespread
+广阔的 vast
+大规模的 large-scale
+全面的 comprehensive
+深远的 profound
+突出的 remarkable
+明显的 obvious
+可观的 substantial
+丰富的 abundant
+多样的 diverse
+众多的 numerous
+范围广泛的 extensive
+形容词 发展与科技
+先进的 advanced
+现代化的 modern
+传统的 traditional
+创新的 innovative
+智能的 intelligent / smart
+数字化的 digital
+高效的 efficient
+有效的 effective
+便捷的 convenient
+实用的 practical
+可持续的 sustainable
+可再生的 renewable
+环保的 environmentally friendly
+低碳的 low-carbon
+稳定的 stable
+迅速的 rapid
+持续的 continuous
+长期的 long-term
+优质的 high-quality
+可靠的 reliable
+成熟的 mature
+繁荣的 prosperous
+经济实惠的 affordable
+易于获得的 accessible
+形容词 文化与社会
+独特的 unique
+典型的 typical
+具有代表性的 representative
+珍贵的 precious
+古老的 ancient
+历史性的 historic
+与历史有关的 historical
+杰出的 outstanding
+著名的 renowned
+壮观的 spectacular
+精美的 exquisite
+深厚的 profound
+偏远的 remote
+农村的 rural
+城市的 urban
+当地的 local
+国内的 domestic
+全国性的 nationwide
+物质的 material
+精神的 spiritual
+自然的 natural
+人工的 artificial
+副词 程度
+显著地 significantly
+极大地 greatly
+大幅度地 substantially
+明显地 noticeably
+急剧地 dramatically
+深刻地 profoundly
+深深地 deeply
+极其 extremely
+高度地 highly
+相当大程度上 considerably
+相对地 relatively
+尤其 particularly
+特别是 especially
+在很大程度上 largely
+充分地 fully
+彻底地 thoroughly
+副词 时间与趋势
+逐渐地 gradually
+逐步地 step by step
+日益、越来越 increasingly
+不断地、反复地 continually
+持续不断地 continuously
+稳步地 steadily
+迅速地 rapidly
+进一步 further
+最终 eventually
+目前 currently
+近年来 in recent years
+最初 initially
+曾经 once
+如今 nowadays
+与此同时 meanwhile
+迄今为止 so far
+长期以来 for a long time
+自那以来 since then
+副词 方式与范围
+广泛地 widely
+积极地 actively
+有效地 effectively
+高效地 efficiently
+成功地 successfully
+大力地 vigorously
+全面地 comprehensively
+主要地 mainly / primarily
+普遍地 generally
+正式地 officially
+直接地 directly
+共同地 jointly
+密切地 closely
+独立地 independently
+灵活地 flexibly
+精确地 accurately
+搭配 综合练习
+制定并实施一系列政策 formulate and implement a series of policies
+采取有效措施 take effective measures
+大力发展清洁能源 vigorously promote the development of clean energy
+进一步完善基础设施 further improve infrastructure
+显著提高生产效率 significantly improve production efficiency
+极大地改善生活质量 greatly improve the quality of life
+有效缓解资源短缺 effectively alleviate resource shortages
+积极推动技术创新 actively promote technological innovation
+稳步推进改革 steadily advance reforms
+日益增长的需求 growing demand
+得到广泛应用 be widely used
+取得显著进步 make significant progress
+发生深刻变化 undergo profound changes
+充分利用自然资源 make full use of natural resources
+实现可持续发展 achieve sustainable development
+促进经济快速发展 promote rapid economic development
+具有深远的影响 have a profound impact on …
+越来越受到重视 receive increasing attention
+成为不可或缺的一部分 become an indispensable part of …
+为……奠定坚实基础 lay a solid foundation for …`;
+const $=s=>document.querySelector(s),types=['全部','动词','名词','形容词','副词','搭配'],rows=[];
+let type,topic,blind=false,only=false,saved=new Set(),key='cet6-translation-stars-v1';
+try{saved=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
+for(let line of raw.split('\n')){
+ const i=line.indexOf(' '),cn=line.slice(0,i),en=line.slice(i+1);
+ if(types.includes(cn)){type=cn;topic=en;continue}
+ rows.push({type,topic,cn,en,id:type+cn})
+}
+$('#total').textContent=rows.length+' 条 · 遮住英文后，点词条核对答案。点 ☆ 收藏难词。';
+function btn(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;return b}
+function choose(t){
+ type=t;$('#q').value='';
+ $('nav').replaceChildren(...types.map(x=>{let b=btn(x,()=>choose(x));b.classList.toggle('on',x===t);b.setAttribute('aria-pressed',x===t);return b}));
+ $('#topic').replaceChildren(new Option('全部专题',''),...Array.from(new Set(rows.filter(r=>t==='全部'||r.type===t).map(r=>r.topic)),x=>new Option(x,x)));
+ draw()
+}
+function draw(top=true){
+ const q=$('#q').value.trim().toLowerCase(),p=$('#topic').value,main=$('main');
+ let list=rows.filter(r=>(type==='全部'||type===r.type)&&(!p||p===r.topic)&&(!only||saved.has(r.id))&&(r.cn+r.en).toLowerCase().includes(q));
+ $('#count').textContent=list.length+' 条 · 已收藏 '+saved.size;
+ $('#hide').textContent=blind?'显示英文':'遮住英文';
+ $('#fav').textContent=only?'★ 显示全部':'☆ 只看收藏';
+ $('#fav').classList.toggle('on',only);
+ main.replaceChildren();let prev='';
+ for(let r of list){
+  if(prev!==r.topic){prev=r.topic;let h=document.createElement('h2');h.textContent=r.type+'  /  '+r.topic;main.append(h)}
+  let a=document.createElement('article'),zh=document.createElement('b'),en=document.createElement('em'),hidden=blind;
+  zh.textContent=r.cn;en.lang='en';
+  function show(){en.textContent=hidden?'点击查看英文':r.en;en.className=hidden?'hidden':''}
+  const card=btn('',()=>{hidden=!hidden;show()});card.append(zh,en);show();
+  const star=btn('',()=>{if(saved.has(r.id))saved.delete(r.id);else saved.add(r.id);
+   try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{$('#total').textContent='浏览器无法保存收藏，当前页面仍可使用。'}
+   if(only)draw(false);else{paint();$('#count').textContent=list.length+' 条 · 已收藏 '+saved.size}
+  });
+  function paint(){star.className='star';star.textContent=saved.has(r.id)?'★':'☆';star.setAttribute('aria-label','收藏'+r.cn);star.setAttribute('aria-pressed',saved.has(r.id))}
+  paint();a.append(card,star);main.append(a)
+ }
+ if(!list.length)main.textContent=only?'当前范围没有收藏，点“显示全部”返回。':'没有匹配项，试试切换到“全部”或清空搜索。';
+ if(top)window.scrollTo(0,0)
+}
+$('#q').oninput=$('#topic').onchange=()=>draw();
+$('#hide').onclick=()=>{blind=!blind;draw(false)};
+$('#fav').onclick=()=>{only=!only;draw()};
+choose('全部');
+</script></html>
