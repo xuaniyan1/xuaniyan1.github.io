@@ -44,7 +44,8 @@ const script=document.createElement('script');script.textContent=pack.js;documen
   if(document.getElementById('buaa-exams-nav-link')) return true;
   var text=(document.body.innerText||'').trim();
   if(text.length<80 || text.indexOf('正在加载 408 数据结构练习场')>=0) return false;
-  var home=document.createElement('a');home.href='./';home.textContent='← Code Atelier 首页';home.style.cssText='position:fixed;left:18px;top:16px;z-index:99999;padding:9px 14px;border:1px solid #cbd8cd;border-radius:999px;background:#fff;color:#286b50;text-decoration:none;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:0 4px 14px rgba(25,50,30,.10)';document.body.appendChild(home);\n  var a=document.createElement('a');
+  var home=document.createElement('a');home.href='./';home.textContent='← Code Atelier 首页';home.style.cssText='position:fixed;left:18px;top:16px;z-index:99999;padding:9px 14px;border:1px solid #cbd8cd;border-radius:999px;background:#fff;color:#286b50;text-decoration:none;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:0 4px 14px rgba(25,50,30,.10)';document.body.appendChild(home);
+  var a=document.createElement('a');
   a.id='buaa-exams-nav-link';a.href='./buaa-exams/';a.textContent='北航复试真题';
   a.style.cssText='position:fixed;right:18px;top:16px;z-index:99999;padding:9px 14px;border:1px solid #cbd8cd;border-radius:999px;background:#fff;color:#286b50;text-decoration:none;font:600 13px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 4px 14px rgba(25,50,30,.10)';
   document.body.appendChild(a);return true;
