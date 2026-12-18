@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'self' https://cdn.jsdelivr.net; connect-src https://wzaxiwkvpvqrjjinyykk.supabase.co; frame-src blob:; object-src blob:; img-src data:"><title>期末资料库 · Code Atelier</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'self' https://cdn.jsdelivr.net; connect-src https://wzaxiwkvpvqrjjinyykk.supabase.co https://eaplchciigavlmmxrczt.supabase.co; frame-src blob:; object-src blob:; img-src data:"><title>期末资料库 · Code Atelier</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;width:min(1080px,92%);background:#f6f7f4;color:#193c34;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;padding-bottom:50px}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #d7e1da;border-radius:9px;padding:8px 13px;cursor:pointer}a{color:inherit;text-decoration:none}header,.bar,nav,.row,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #d7e1da;justify-content:space-between}header b{background:#193c34;padding:7px;border-radius:8px;color:white;margin-right:10px}small,#count{color:#526a61;font-size:13px}h1{font-size:clamp(30px,5vw,44px);margin:24px 0 12px}h2{font-size:21px;margin:0}nav{display:grid;grid-template-columns:repeat(4,1fr);margin:20px 0}nav button{text-align:left;border:2px solid transparent;font-weight:650;font-size:17px;background:var(--bg);border-radius:14px;padding:15px}nav span{float:right;font:15px/1.8 monospace}nav .on{border-color:#193c34}section,details{background:white;border-radius:16px;padding:20px;border:1px solid #dce4de}summary{cursor:pointer;font-weight:600}details{padding:12px 18px}details p{margin:6px 0 10px;color:#526a61}.primary,.on{background:#193c34;color:white}button:hover,a:hover{box-shadow:inset 0 0 0 1px #447666}.bar{justify-content:space-between}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}.grid button{text-align:left;background:#f6f8f5;border:0}.grid small{display:block;font-size:12px}.tools{margin:20px 0 12px}.tools input{flex:1;min-width:155px;cursor:text}.row{padding:13px 0;border-bottom:1px solid #dfe6df;flex-wrap:nowrap}.row:last-child{border:0}.row div{flex:1;min-width:0;overflow-wrap:anywhere}.row b{font-size:15px}.row small{display:block}.row button{padding:6px 10px;font-size:14px}.row .mark{border:none;font-size:18px}.done b{color:#658377}.done .mark{color:#147358}#list{padding-top:8px;padding-bottom:8px}dialog{border:0;border-radius:15px;width:min(96vw,1120px);padding:14px;color:inherit}dialog::backdrop{background:#102720a8}iframe{width:100%;height:77vh;border:0;margin-top:10px}#msg{font-size:14px;margin:8px 0}#viewer a{padding:6px}#label{flex:1}#meter{accent-color:#32745b;max-width:100px}#status{font-weight:400;font-size:13px;margin-left:9px}#tips{font-size:14px;margin:8px 0;color:#47655a}
 @media(max-width:720px){nav,.grid{grid-template-columns:repeat(2,1fr)}nav button{font-size:15px;padding:10px}section,details{padding:12px}.grid button{font-size:14px;padding:9px}.tools{gap:6px}.tools input{width:100%;flex-basis:100%}.row{gap:4px}.row .mark{padding:5px}header{font-size:14px}.bar{gap:6px}#status{display:block;margin:0}}
@@ -10,12 +10,12 @@
 </style>
 <header><a href="../"><b>CA</b>Code Atelier</a><a href="../">← 学习主页</a></header>
 <h1>期末资料库</h1>
-<div id="access"><div class="bar"><b id="account">正在检查学习账号…</b><a href="../#cloudAccount">登录或切换账号 ↗</a></div><small id="cloudNote" role="status">可直接使用本机资料。</small></div>
+<div id="access"><div class="bar"><b id="account">正在检查学习账号…</b><a href="../#cloudAccount">登录或切换账号 ↗</a></div><small id="cloudNote" role="status">正在连接私有资料库…</small></div>
 <dialog id="help"><h2 id="requestName"></h2><p id="reason"></p><div class="bar"><a href="../#cloudAccount" id="loginLink">前往登录 ↗</a><a href="../discrete-math/lecture.html" id="lectureLink">看网页版函数讲义 ↗</a><button id="choose" class="primary">选择文件</button><button onclick="$('help').close()">取消</button></div></dialog>
-<details id="local"><summary>本机资料 <span id="status"></span></summary>
-<p>本机阅读可选中原始「期末.zip」，无需解压。另选 29 页函数讲义 PDF 可补齐离散资料。选择文件只在本机读取。仅主动点击同步并确认后才会上传。共用电脑请在离开前清除本机副本。</p>
+<details id="local"><summary>本机备用（可选） <span id="status"></span></summary>
+<p>本机阅读可选中原始「期末.zip」，无需解压。另选 29 页函数讲义 PDF 可补齐离散资料。选择文件只在本机读取。不会上传本机副本。共用电脑请在离开前清除本机副本。</p>
 <div class="bar"><div><button class="primary" id="pick">选择期末 ZIP</button> <button id="pdf">补充函数 PDF</button></div><button id="clear">清除本机副本</button></div>
-<input id="zipInput" type="file" accept=".zip" hidden><input id="pdfInput" type="file" accept=".pdf" hidden><button hidden id="send">同步本机资料到我的私有空间</button><div id="syncInfo" role="status"></div><div id="msg" role="status"></div></details>
+<input id="zipInput" type="file" accept=".zip" hidden><input id="pdfInput" type="file" accept=".pdf" hidden><div id="msg" role="status"></div></details>
 <nav id="tabs"></nav><section><div class="bar"><h2 id="heading"></h2><small id="links"></small></div><div id="tips"></div><div class="grid" id="guide"></div></section>
 <div class="tools"><input type="search" id="query" placeholder="搜索全部科目，如 Cache、函数、2022" aria-label="搜索全部科目"><select id="type" aria-label="资料类型"></select><select id="filter" aria-label="复习状态"><option>全部进度</option><option>未完成</option><option>已完成</option></select><button id="reset">重置筛选</button></div>
 <div class="bar" style="margin-bottom:9px"><b id="count"></b><small id="progress"></small></div>
@@ -58,7 +58,7 @@ function render(){
 $('query').oninput=$('filter').onchange=$('type').onchange=render;$('reset').onclick=reset;onhashchange=course;course()
 let db,archive,book,index=new Map(),url,pending,account,client,allowed=false,loading=false
 const notice=t=>$('msg').textContent=t
-function status(){$('status').textContent=(archive?'已连接 227 份':'未选择期末 ZIP')+' · '+(book?'函数讲义已连接':'未选择函数讲义');$('local').open=!archive&&!allowed;updateSync()}
+function status(){$('status').textContent=(archive?'已连接 227 份':'云端阅读无需导入')+(book?' · 讲义已连接':'');$('local').open=false}
 function request(r){return new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
 function persist(k,b){return new Promise((ok,no)=>{let tx=db.transaction('files','readwrite'),st=tx.objectStore('files');if(b)st.put(b,k);else st.clear();tx.oncomplete=ok;tx.onabort=no})}
 async function directory(b){
@@ -96,14 +96,19 @@ $('clear').onclick=async()=>{if(!confirm('清除本浏览器内的原件副本�
  try{if(db)await persist();archive=book=null;index.clear();status();notice('已断开资料。')}catch{notice('清除失败，请在浏览器中清除本站数据。')}}
 $('close').onclick=()=>$('viewer').close()
 $('viewer').onclose=()=>{$('frame').replaceChildren();URL.revokeObjectURL(url)}
-const bucket='ca-finals-v1'
-function objectName(i){return 'v1/'+i+'-'+rows[i][6]+'.'+rows[i][3]}
-function updateSync(){$('send').hidden=!(allowed&&(archive||book))}
+const endpoint='https://eaplchciigavlmmxrczt.supabase.co/functions/v1/read-finals'
+async function cloud(i){
+ const result=await client.auth.getSession()
+ const session=result.data.session
+ if(!session||session.user.id!==account?.id)throw Error()
+ const suffix=i===undefined?'':'?file='+i+'.'+rows[i][3]
+ return fetch(endpoint+suffix,{headers:{Authorization:'Bearer '+session.access_token},cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'})
+}
 function promptFile(i,p,message){
  let k=i===227?'pdf':'zip'
  $('requestName').textContent=rows[i][0];$('reason').textContent=message
- $('lectureLink').hidden=i!==227;$('loginLink').hidden=!!account
- $('choose').textContent=k==='zip'?'选择期末 ZIP 并打开':'选择讲义 PDF 并打开'
+ $('lectureLink').hidden=i!==227;$('loginLink').hidden=allowed
+ $('choose').textContent=k==='zip'?'改用本机 ZIP':'改用本机 PDF'
  $('choose').onclick=()=>{pending={i,p,k};$('help').close();$(k+'Input').click()}
  if(!$('help').open)$('help').showModal()
 }
@@ -112,22 +117,25 @@ async function read(i,p=1){
  loading=true
  try{
  const [n,,,e]=rows[i];let b
- if(i===227?book:archive)b=i===227?book:await extract(i)
- else {
- if(!allowed){promptFile(i,p,$('cloudNote').textContent+' 也可以从本机打开。');return}
- let uid=account.id
- notice('正在读取…')
- const r=await client.storage.from(bucket).download(uid+'/'+objectName(i))
- if(uid!==account?.id)return
- notice('')
- if(r.error||!r.data){promptFile(i,p,'私有空间中未找到这份文件，或当前账号没有读取权限。');return}
- b=r.data.slice(0,r.data.size,e==='pdf'?'application/pdf':'application/octet-stream')
+ if(allowed){
+ const uid=account.id
+ note('正在打开 '+n+' …')
+ const r=await cloud(i)
+ if(!r.ok){
+ if(r.status===401||r.status===403){allowed=false;note('登录已失效或账号无权限，请使用资料库所属邮箱重新登录。')}
+ throw Error()
  }
+ b=await r.blob()
+ if(uid!==account?.id||!allowed)return
+ if(b.size!==rows[i][5])throw Error()
+ note('私有空间已连接 · 228 份资料，点击标题即可阅读。')
+ }else if(i===227?book:archive)b=i===227?book:await extract(i)
+ else{promptFile(i,p,$('cloudNote').textContent);return}
  const href=URL.createObjectURL(b)
  if(e!=='pdf'){let a=document.createElement('a');a.download=n+'.'+e;a.href=href;a.click();setTimeout(()=>URL.revokeObjectURL(href),60000);return}
  url=href;$('save').href=url;$('save').download=n+'.pdf';$('newtab').href=url+'#page='+p;$('label').textContent=n+' · 第 '+p+' 页'
  let frame=document.createElement('iframe');frame.title=n;frame.src=$('newtab').href;$('frame').replaceChildren(frame);$('viewer').showModal()
- }catch{promptFile(i,p,'读取失败，请检查网络或使用新版 Chrome、Edge 打开原始文件。')}finally{loading=false}
+ }catch{if(allowed)note('读取失败，请检查网络后重试。');promptFile(i,p,$('cloudNote').textContent)}finally{loading=false}
 }
 status()
 ;(async()=>{try{
@@ -142,53 +150,26 @@ status()
 function note(t){$('cloudNote').textContent=t}
 let run=0
 async function check(){
- const id=++run;allowed=false;updateSync()
+ const id=++run;allowed=false
  try{
  const auth=await client.auth.getUser()
  if(run!==id)return
  account=auth.data?.user
- if(!account){$('account').textContent='未登录学习账号';note('请在学习主页登录后返回。未登录时只可读取本机文件。');return}
+ if(!account){$('account').textContent='未登录学习账号';note('请在学习主页用原邮箱登录，回到这里直接点「阅读」，无需导入。');return}
  $('account').textContent='已登录 · '+account.email
- const r=await client.rpc('ca_finals_available')
+ const r=await cloud()
  if(run!==id)return
- allowed=!r.error&&r.data===true
- note(allowed?'私有空间已连接。点资料标题即可阅读。':'此账号尚未连接私有资料库。本机资料仍可阅读。')
- if(allowed)$('local').open=false
+ allowed=r.status===204
+ note(allowed?'私有空间已连接 · 228 份资料，点击标题即可阅读。':r.status===403?'此账号没有读取权限，请切换至资料库所属邮箱。':r.status===401?'登录已过期，请重新登录。':'私有空间暂时无法连接，请稍后刷新。')
+ if(allowed){$('local').open=false;$('help').close()}
  }catch{$('account').textContent='暂时无法验证账号';note('登录服务暂不可用，请稍后刷新。')}
- finally{updateSync()}
-}
-$('send').onclick=async()=>{
- if(!allowed||!account)return
- let uid=account.id,report=$('syncInfo')
- if(!confirm('将已选择的本机资料同步到 '+account.email+' 的私有空间？已有同名文件会跳过。'))return
- $('send').disabled=true;$('clear').disabled=true
- let done=0,failed=0
- try{
- let folder=uid+'/v1',store=client.storage.from(bucket)
- let list=await store.list(folder,{limit:500})
- if(list.error)throw Error()
- let existing=new Set(list.data.map(f=>f.name))
- let todo=rows.map((_,i)=>i).filter(i=>(i===227?book:archive)&&!existing.has(objectName(i).slice(3)))
- for(let i of todo){
- if(!allowed||uid!==account?.id)throw Error()
- report.textContent='正在同步 '+(done+failed+1)+' / '+todo.length+' · '+rows[i][0]
- try{
- const blob=i===227?book:await extract(i)
- if(uid!==account?.id)throw Error()
- const res=await store.upload(uid+'/'+objectName(i),blob,{upsert:false,contentType:'application/octet-stream'})
- if(res.error)throw Error()
- done++
- }catch{failed++;if(failed>=3)throw Error()}
- }
- report.textContent='新增 '+done+' 份，失败 '+failed+' 份。已存在的资料已跳过。'
- }catch{report.textContent='同步中断，已新增 '+done+' 份。请检查账号、网络和空间后重试。'}
- finally{$('send').disabled=false;$('clear').disabled=false}
+ 
 }
 try{
  const cfg=window.DM2_CLOUD_CONFIG
  client=window.supabase.createClient(cfg.url,cfg.publishableKey,{auth:{detectSessionInUrl:false}})
  client.auth.onAuthStateChange((evt,session)=>{
- if(account&&account.id!==session?.user?.id){allowed=false;account=null;$('viewer').close();updateSync()}
+ if(account&&account.id!==session?.user?.id){allowed=false;account=null;$('viewer').close()}
  if(evt==='SIGNED_IN'||evt==='SIGNED_OUT')setTimeout(check,0)
  })
  check()
