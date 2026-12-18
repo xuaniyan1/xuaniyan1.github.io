@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'self' https://cdn.jsdelivr.net; connect-src https://wzaxiwkvpvqrjjinyykk.supabase.co https://eaplchciigavlmmxrczt.supabase.co; frame-src blob:; object-src blob:; img-src data:"><title>期末资料库 · Code Atelier</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'self'; connect-src https://wzaxiwkvpvqrjjinyykk.supabase.co https://eaplchciigavlmmxrczt.supabase.co; frame-src blob:; object-src blob:; img-src data:"><title>期末资料库 · Code Atelier</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;width:min(1080px,92%);background:#f6f7f4;color:#193c34;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;padding-bottom:50px}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #d7e1da;border-radius:9px;padding:8px 13px;cursor:pointer}a{color:inherit;text-decoration:none}header,.bar,nav,.row,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #d7e1da;justify-content:space-between}header b{background:#193c34;padding:7px;border-radius:8px;color:white;margin-right:10px}small,#count{color:#526a61;font-size:13px}h1{font-size:clamp(30px,5vw,44px);margin:24px 0 12px}h2{font-size:21px;margin:0}nav{display:grid;grid-template-columns:repeat(4,1fr);margin:20px 0}nav button{text-align:left;border:2px solid transparent;font-weight:650;font-size:17px;background:var(--bg);border-radius:14px;padding:15px}nav span{float:right;font:15px/1.8 monospace}nav .on{border-color:#193c34}section,details{background:white;border-radius:16px;padding:20px;border:1px solid #dce4de}summary{cursor:pointer;font-weight:600}details{padding:12px 18px}details p{margin:6px 0 10px;color:#526a61}.primary,.on{background:#193c34;color:white}button:hover,a:hover{box-shadow:inset 0 0 0 1px #447666}.bar{justify-content:space-between}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}.grid button{text-align:left;background:#f6f8f5;border:0}.grid small{display:block;font-size:12px}.tools{margin:20px 0 12px}.tools input{flex:1;min-width:155px;cursor:text}.row{padding:13px 0;border-bottom:1px solid #dfe6df;flex-wrap:nowrap}.row:last-child{border:0}.row div{flex:1;min-width:0;overflow-wrap:anywhere}.row b{font-size:15px}.row small{display:block}.row button{padding:6px 10px;font-size:14px}.row .mark{border:none;font-size:18px}.done b{color:#658377}.done .mark{color:#147358}#list{padding-top:8px;padding-bottom:8px}dialog{border:0;border-radius:15px;width:min(96vw,1120px);padding:14px;color:inherit}dialog::backdrop{background:#102720a8}iframe{width:100%;height:77vh;border:0;margin-top:10px}#msg{font-size:14px;margin:8px 0}#viewer a{padding:6px}#label{flex:1}#meter{accent-color:#32745b;max-width:100px}#status{font-weight:400;font-size:13px;margin-left:9px}#tips{font-size:14px;margin:8px 0;color:#47655a}
 @media(max-width:720px){nav,.grid{grid-template-columns:repeat(2,1fr)}nav button{font-size:15px;padding:10px}section,details{padding:12px}.grid button{font-size:14px;padding:9px}.tools{gap:6px}.tools input{width:100%;flex-basis:100%}.row{gap:4px}.row .mark{padding:5px}header{font-size:14px}.bar{gap:6px}#status{display:block;margin:0}}
@@ -7,11 +7,15 @@
 #access{margin:0 0 14px;background:#e3efe6;padding:13px 16px;border-radius:12px}
 #access a,#help a{text-decoration:underline}#help{max-width:500px;padding:22px}#help p{overflow-wrap:anywhere}
 #access .bar{gap:5px}#access small{display:block}#send{margin-top:10px}
-</style>
+[hidden]{display:none!important}#feedback{font-weight:600;overflow-wrap:anywhere}</style>
 <header><a href="../"><b>CA</b>Code Atelier</a><a href="../">← 学习主页</a></header>
 <h1>期末资料库</h1>
-<div id="access"><div class="bar"><b id="account">正在检查学习账号…</b><a href="../#cloudAccount">登录或切换账号 ↗</a></div><small id="cloudNote" role="status">正在连接私有资料库…</small></div>
-<dialog id="help"><h2 id="requestName"></h2><p id="reason"></p><div class="bar"><a href="../#cloudAccount" id="loginLink">前往登录 ↗</a><a href="../discrete-math/lecture.html" id="lectureLink">看网页版函数讲义 ↗</a><button id="choose" class="primary">选择文件</button><button onclick="$('help').close()">取消</button></div></dialog>
+<div id="access"><div class="bar"><b id="account">正在检查学习账号…</b><button id="exit" hidden>退出资料库</button><a href="../#cloudAccount" id="old" hidden>管理学习账号 ↗</a></div><small id="cloudNote" role="status">正在连接私有资料库…</small>
+<form id="sign" class="bar" hidden style="margin-top:10px;justify-content:flex-start">
+<input type="email" id="mail" autocomplete="email" placeholder="输入资料库绑定邮箱" aria-label="资料库邮箱" required style="max-width:100%;min-width:0;cursor:text">
+<button class="primary" id="sendLink">发送登录链接</button></form>
+<small id="feedback" role="status"></small></div>
+<dialog id="help"><h2 id="requestName"></h2><p id="reason"></p><div class="bar"><button id="loginLink" class="primary" onclick="$('help').close();$('access').scrollIntoView();$('mail').focus()">在此登录</button><a href="../discrete-math/lecture.html" id="lectureLink">看网页版函数讲义 ↗</a><button id="choose" class="primary">选择文件</button><button onclick="$('help').close()">取消</button></div></dialog>
 <details id="local"><summary>本机备用（可选） <span id="status"></span></summary>
 <p>本机阅读可选中原始「期末.zip」，无需解压。另选 29 页函数讲义 PDF 可补齐离散资料。选择文件只在本机读取。不会上传本机副本。共用电脑请在离开前清除本机副本。</p>
 <div class="bar"><div><button class="primary" id="pick">选择期末 ZIP</button> <button id="pdf">补充函数 PDF</button></div><button id="clear">清除本机副本</button></div>
@@ -101,7 +105,7 @@ async function cloud(i){
  const result=await client.auth.getSession()
  const session=result.data.session
  if(!session||session.user.id!==account?.id)throw Error()
- const suffix=i===undefined?'':'?file='+i+'.'+rows[i][3]
+ const suffix='?auth='+(client===direct?'finals':'school')+(i===undefined?'':'&file='+i+'.'+rows[i][3])
  return fetch(endpoint+suffix,{headers:{Authorization:'Bearer '+session.access_token},cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'})
 }
 function promptFile(i,p,message){
@@ -145,34 +149,67 @@ status()
  }catch{notice('无法恢复本机资料，请重新选择原件。')}})()
 </script>
 <script src="../discrete-math/cloud-config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="./auth-sdk.js"></script>
 <script>
 function note(t){$('cloudNote').textContent=t}
-let run=0
-async function check(){
- const id=++run;allowed=false
- try{
- const auth=await client.auth.getUser()
- if(run!==id)return
- account=auth.data?.user
- if(!account){$('account').textContent='未登录学习账号';note('请在学习主页用原邮箱登录，回到这里直接点「阅读」，无需导入。');return}
- $('account').textContent='已登录 · '+account.email
- const r=await cloud()
- if(run!==id)return
- allowed=r.status===204
- note(allowed?'私有空间已连接 · 228 份资料，点击标题即可阅读。':r.status===403?'此账号没有读取权限，请切换至资料库所属邮箱。':r.status===401?'登录已过期，请重新登录。':'私有空间暂时无法连接，请稍后刷新。')
- if(allowed){$('local').open=false;$('help').close()}
- }catch{$('account').textContent='暂时无法验证账号';note('登录服务暂不可用，请稍后刷新。')}
- 
+let run=0,direct,school
+const feedback=t=>$('feedback').textContent=t
+const expired=new URLSearchParams(location.hash.slice(1)).has('error')
+function fail(err){
+ const m=err?.message||''
+ if(err?.status===429||/rate limit/i.test(m))return '邮件发送过于频繁，请稍后再试，并检查垃圾邮件夹。'
+ if(/fetch|network|timeout/i.test(m))return '无法连接登录服务，请检查网络后重试。'
+ if(/sending|smtp/i.test(m))return '邮件服务投递失败，请确认邮箱与资料库管理员邮箱一致。'
+ return '登录失败，'+(m||'请重新申请登录链接。')
 }
+async function check(){
+ const id=++run
+ let denied=false,problem=false
+ for(const c of [direct,school]){
+  if(!c)continue
+  try{
+   const r=await c.auth.getSession()
+   if(id!==run)return
+   if(r.error){problem=true;continue}
+   if(!r.data.session)continue
+   const resp=await fetch(endpoint+'?auth='+(c===direct?'finals':'school'),{headers:{Authorization:'Bearer '+r.data.session.access_token},cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000)})
+   if(id!==run)return
+   if(resp.status!==204){if(resp.status===403)denied=true;else problem=true;continue}
+   client=c;account=r.data.session.user;allowed=true
+   $('account').textContent='已登录 · '+account.email
+   $('sign').hidden=true;$('exit').hidden=c!==direct;$('old').hidden=c!==school
+   $('local').open=false;$('help').close()
+   note('私有空间已连接 · 228 份资料，点击标题即可阅读。');feedback('');return
+  }catch{problem=true}
+ }
+ if(id!==run)return
+ allowed=false;account=null;$('viewer').close()
+ $('exit').hidden=$('old').hidden=true;$('sign').hidden=false
+ $('account').textContent='资料库登录'
+ note(denied?'该账号未获授权，请用绑定邮箱登录。':problem?'账号验证暂未通过，请检查网络或重新登录。':'使用绑定邮箱登录，邮件链接将直接返回资料库。已有学习账号登录状态可自动沿用。')
+}
+$('sign').onsubmit=async e=>{
+ e.preventDefault()
+ const b=$('sendLink');if(b.disabled)return
+ b.disabled=true;feedback('正在发送…')
+ try{
+ const {error}=await direct.auth.signInWithOtp({email:$('mail').value.trim(),options:{emailRedirectTo:'https://xuaniyan1.github.io/code-atelier/finals/'}})
+ if(error)throw error
+ feedback('请打开最新一封邮件，点击 Sign in 或 Confirm your mail，在要阅读的浏览器里打开。链接只能使用一次。')
+ setTimeout(()=>b.disabled=false,60000)
+ }catch(err){feedback(fail(err));b.disabled=false}
+}
+$('exit').onclick=async()=>{await direct.auth.signOut({scope:'local'});check()}
 try{
  const cfg=window.DM2_CLOUD_CONFIG
- client=window.supabase.createClient(cfg.url,cfg.publishableKey,{auth:{detectSessionInUrl:false}})
- client.auth.onAuthStateChange((evt,session)=>{
- if(account&&account.id!==session?.user?.id){allowed=false;account=null;$('viewer').close()}
+ direct=window.supabase.createClient('https://eaplchciigavlmmxrczt.supabase.co','sb_publishable_BattD78eGpkOL7KtD6bi_g_kQwhFsa-',{auth:{detectSessionInUrl:true,flowType:'implicit'}})
+ if(cfg)school=window.supabase.createClient(cfg.url,cfg.publishableKey,{auth:{detectSessionInUrl:false}})
+ for(const c of [direct,school])if(c)c.auth.onAuthStateChange((evt,session)=>{
+ if(client===c&&account&&account.id!==session?.user?.id){allowed=false;account=null;$('viewer').close()}
  if(evt==='SIGNED_IN'||evt==='SIGNED_OUT')setTimeout(check,0)
  })
+ if(expired){feedback('邮件链接已失效，请重新发送，并使用最新一封邮件。');history.replaceState(null,'',location.pathname)}
  check()
  addEventListener('pageshow',e=>{if(e.persisted)check()})
-}catch{$('account').textContent='登录服务未加载';note('暂时只能读取本机文件。')}
+}catch{$('account').textContent='登录服务未加载';note('请刷新页面重试。')}
 </script></html>
