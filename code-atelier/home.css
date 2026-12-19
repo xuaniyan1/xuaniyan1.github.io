@@ -1,0 +1,61 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f6f8fa; color: #182738; font: 15px/1.7 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+main { width: min(1160px, calc(100% - 48px)); margin: 28px auto; }
+a { color: inherit; text-underline-offset: 4px; text-decoration: none; }
+a:hover { text-decoration: underline; }
+header, .links, nav, strong, .cloud-row, .cloud-auth-form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+header, .links, strong { justify-content: space-between; }
+h1 { margin: 0; font-size: 30px; }
+small, p, footer, .cloud-row { color: #526477; }
+.links, article, .cloud-panel { background: white; border: 1px solid #dee5ed; border-radius: 14px; }
+.links { margin-block: 20px; padding: 16px 22px; color: #455e75; font-size: 14px; }
+.title { font-size: 16px; font-weight: 650; margin: 0; color: #182738; }
+.subjects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+article, article > a, article div { display: flex; flex-direction: column; }
+article { overflow: hidden; transition: border-color .2s; }
+article:focus-within, article:hover { border-color: var(--c); }
+article > a { flex: 1; }
+article > a:hover { text-decoration: none; }
+figure { margin: 0; padding: 10px; background: var(--t); color: var(--c); }
+figure svg { height: 138px; display: block; width: 100%; }
+article div { flex: 1; padding: 18px 22px; }
+h2 { margin: 0; font-size: 23px; }
+p { font-size: 14px; margin: 4px 0 20px; }
+strong { margin-top: auto; color: var(--c); }
+nav { margin-inline: 22px; padding-block: 14px; border-top: 1px solid #e3e9f0; font-size: 14px; }
+.login { margin: 24px 0 12px; }
+.login a { color: #205da5; margin-right: 12px; }
+.cloud-panel { padding: 14px 22px; }
+.cloud-row, footer { font-size: 13px; }
+.cloud-row a { text-decoration: underline; }
+.cloud-row input, .cloud-row button {
+  background: white; color: inherit; font: inherit; border: 1px solid #c6d3df;
+  padding: 8px 12px; border-radius: 8px; max-width: 100%; min-width: 0;
+}
+.cloud-row button { cursor: pointer; color: #182738; font-weight: 600; }
+.cloud-row button:hover { background: #f6f8fa; }
+.cloud-row { overflow-wrap: anywhere; }
+footer { padding: 18px 0; }
+
+@media (max-width: 820px) {
+  main { width: calc(100% - 32px); margin: 16px auto; }
+  h1 { font-size: 24px; }
+  .links { display: grid; grid-template-columns: 1fr 1fr; padding: 14px 16px; gap: 6px; margin-block: 14px; }
+  .title { grid-column: 1/-1; }
+  .subjects { grid-template-columns: 1fr; gap: 14px; }
+  article > a { flex-direction: row; }
+  figure { display: grid; place-items: center; width: 28%; padding: 0; }
+  figure svg { height: auto; }
+  article div { padding: 12px 16px; }
+  h2 { font-size: 19px; }
+  p { font-size: 13px; margin-bottom: 8px; }
+  nav { margin-inline: 16px; padding-block: 10px; border: 0; }
+  .cloud-panel { padding: 14px 16px; }
+  .cloud-auth-form { width: 100%; gap: 8px; }
+  .cloud-auth-form input { flex: 1; }
+}

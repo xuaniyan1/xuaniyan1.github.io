@@ -5,9 +5,9 @@ permalink: /review/mips-logisim/
 description: MIPS、递归栈、乘除法与 Logisim 时序的快速复习入口。
 ---
 
-[← 返回总导航]({{ '/navigation/' | relative_url }})
+[← 笔记目录]({{ '/navigation/' | relative_url }})
 
-> 复习时先只看这一页。某一条说不清，再回长笔记看推导。
+想快速过一遍的话，可以先试试最后的五道自测题。忘了哪一步，再回[原笔记]({% post_url 2026-09-28-mips-recursion-macros-and-logisim-cycles %})看推导。
 
 ## MIPS 宏与数组
 
@@ -95,7 +95,7 @@ mfhi $t3             # 余数
 
 ## 状态机
 
-状态机的 Moore/Mealy 区别和自动售货机周期单独放在：[状态机与自动售货机复习卡](./状态机与自动售货机.md)。
+Moore 和 Mealy 差在哪一拍？我用[自动售货机的例子]({{ '/review/fsm-vending-machine/' | relative_url }})单独画了条时间线。
 
 ## 矩阵快速幂电路
 
