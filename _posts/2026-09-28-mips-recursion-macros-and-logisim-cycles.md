@@ -1,5 +1,6 @@
 ---
 layout: post
+published: false
 title: "MIPS 的递归栈和 Logisim 的第一拍"
 date: 2026-09-28 01:40:00 +0800
 description: "算阶乘要把原来的 n 存起来，求最大公约数却用不着。还有个画电路时的问题，装初值那一拍算第一轮吗？"

@@ -1,5 +1,5 @@
 title: xuaniyan1
-description: Lytion 的博客。记下写代码、搭电路时卡住的地方，也放了几个自己做的小网站。
+description: Lytion 的个人主页。编程训练、离散数学和英语六级的入口在右上角的「学习」里。
 url: "https://xuaniyan1.github.io"
 lang: zh-CN
 timezone: Asia/Shanghai
@@ -13,3 +13,6 @@ exclude:
   - README.md
   - Gemfile
   - Gemfile.lock
+  - 00-总导航.md
+  - navigation.md
+  - 复习卡片/

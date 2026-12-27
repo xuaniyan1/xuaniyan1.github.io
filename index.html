@@ -10,10 +10,12 @@ home: true
       <path fill="currentColor" d="M2 1 21 0 24 3 24.6 38 22 41.5 4.5 41 1 39 .5 5Z"/>
       <path fill="none" stroke="white" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="m5 10 15-.6M12 17l1 2m-8 2 15-.4m-12 3.5 9-.2M8 27.5l9-.2m-10 3.5 11-.3-.1 5.6-10.7.1Z"/>
     </svg></h1>
-    <p>要是一天真有二十五个小时，我大概还是会熬夜。</p>
+    <p>我本可以忍受黑暗，如果我未曾见过光明</p>
+    {% if site.posts.size > 0 %}
     <a class="hero-link" href="#latest">翻翻笔记
       <svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path d="M8 2v15m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.35" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
     </a>
+    {% endif %}
   </div>
   <svg class="gulls" aria-hidden="true" viewBox="0 0 250 114" fill="currentColor">
     <path d="M61 38q16-4 26 3 3-10 21-16-15 9-19 21-12-8-28-8Z"/>
@@ -23,10 +25,10 @@ home: true
   </svg>
 </section>
 
+{% if site.posts.size > 0 %}
 <section class="post-list" id="latest" aria-label="文章列表" tabindex="-1">
   <div class="section-heading">
     <h2>最近写的</h2>
-    <a href="{{ '/navigation/' | relative_url }}">按主题找 <span aria-hidden="true">→</span></a>
   </div>
   {% for post in paginator.posts %}
   <article class="post-card">
@@ -46,4 +48,5 @@ home: true
   <span>{{ paginator.page }} / {{ paginator.total_pages }}</span>
   {% if paginator.next_page %}<a href="{{ paginator.next_page_path | relative_url }}">更早的文章 →</a>{% endif %}
 </nav>
+{% endif %}
 {% endif %}

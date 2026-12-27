@@ -43,8 +43,9 @@
         <span>Lytion</span>
       </a>
       <nav aria-label="主导航">
+        {% if site.posts.size > 0 %}
         <a href="{{ '/' | relative_url }}#latest">文章</a>
-        <a href="{{ '/navigation/' | relative_url }}"{% if page.url == '/navigation/' %} aria-current="page"{% endif %}>目录</a>
+        {% endif %}
         <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>关于</a>
         <a class="github-link" href="https://github.com/xuaniyan1" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         {% include study-menu.html %}

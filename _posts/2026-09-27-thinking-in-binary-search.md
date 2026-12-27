@@ -1,5 +1,6 @@
 ---
 layout: post
+published: false
 title: "写二分时，我把更新答案也塞进了 check"
 date: 2026-09-27 23:50:00 +0800
 description: "做《聪明的质监员》时，同一个数传进去两次，结果居然不一样。我把最近做的七道二分题放在一起比了比。"

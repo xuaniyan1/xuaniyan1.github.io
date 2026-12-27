@@ -1,5 +1,6 @@
 ---
 layout: post
+published: false
 title: "写 DFS 时，哪一层负责回退？"
 date: 2026-09-26 15:20:00 +0800
 description: "写全排列时我用了 vis，选组合时又把它省了。换成有向图，vis 记的是点，最后输出的却是边。"
