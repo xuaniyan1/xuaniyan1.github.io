@@ -81,6 +81,20 @@ function save() {
   }
 }
 const key = () => `${profile}:${current.id}:${language}`;
+const selectionKey = 'atelier-v1-selection';
+function restoreSelection() {
+  try {
+    const [route, id, lang, extra] = (sessionStorage.getItem(selectionKey) || '').split(':');
+    const problem = problems.find((p) => p.id === id);
+    if (extra !== undefined || !problem) return;
+    if (!['self', 'beginner'].includes(route) || !['py', 'cpp', 'c'].includes(lang)) return;
+    profile = route;
+    language = lang;
+    current = problem;
+  } catch {
+    // A browser that blocks session storage can still use the default exercise.
+  }
+}
 function entry() {
   let k = key();
   if (!state[k] || typeof state[k] !== 'object')
@@ -156,6 +170,17 @@ function renderList() {
         .join('')
     : '<p class="empty">没有找到题目</p>';
   document.querySelectorAll('.problem-item').forEach((b) => (b.onclick = () => selectProblem(b.dataset.id)));
+  revealSelection();
+}
+
+function revealSelection() {
+  const list = $('problemList');
+  const selected = list.querySelector('.active');
+  if (!selected || !list.clientHeight) return;
+  const row = selected.getBoundingClientRect();
+  const bounds = list.getBoundingClientRect();
+  if (row.top < bounds.top) list.scrollTop += row.top - bounds.top;
+  else if (row.bottom > bounds.bottom) list.scrollTop += row.bottom - bounds.bottom;
 }
 
 function selectProblem(id) {
@@ -171,6 +196,11 @@ function selectProblem(id) {
 }
 
 function renderProblem() {
+  try {
+    sessionStorage.setItem(selectionKey, key());
+  } catch {
+    // The current selection is optional and separate from saved drafts.
+  }
   $('topic').textContent = current.topic;
   $('level').textContent = current.level;
   $('problemNo').textContent = `#${current.id}`;
@@ -794,6 +824,7 @@ $('writeTab').onclick = () => setView('write');
 $('openList').onclick = () => {
   $('drawer').append($('sidebar'));
   $('drawer').showModal();
+  revealSelection();
 };
 $('closeList').onclick = () => $('drawer').close();
 $('drawer').addEventListener('close', () => document.querySelector('.workspace').prepend($('sidebar')));
@@ -810,6 +841,9 @@ async function init() {
     return;
   }
   current = problems[0];
+  restoreSelection();
+  $('profile').value = profile;
+  $('language').value = language;
   tab('statement');
   consoleTab('inputPanel');
   renderProblem();

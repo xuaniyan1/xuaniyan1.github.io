@@ -216,7 +216,7 @@ function refreshSelects(){
  ];
  const el=$("assignmentSelect"),old=el.value;
  el.innerHTML='<option value="">全部作业 / 试卷</option>'+assignmentOptions.map(([label,value])=>'<option value="'+value+'">'+label+'</option>').join("");
- if(assignmentOptions.some(([,value])=>value===old))el.value=old;else el.value="2025";
+ if(assignmentOptions.some(([,value])=>value===old))el.value=old;
  fillSelect("typeSelect",[...new Set(questions.map(q=>q.type).filter(Boolean))].sort(),"全部题型");
  fillSelect("difficultySelect",[...new Set(questions.map(q=>q.difficulty).filter(Boolean))].sort(),"全部难度");
  fillSelect("yearSelect",[...new Set(questions.map(q=>q.year).filter(Boolean))].sort(),"全部来源年份");
@@ -394,8 +394,7 @@ function setStatus(s){
 function resetFilters(){
  activeUnit="";
  $("searchInput").value="";
- $("assignmentSelect").value="2025";
- ["typeSelect","difficultySelect","yearSelect","topicSelect"].forEach(id=>$(id).value="");
+ ["assignmentSelect","typeSelect","difficultySelect","yearSelect","topicSelect"].forEach(id=>$(id).value="");
  renderUnits();
  setStatus("all");
 }

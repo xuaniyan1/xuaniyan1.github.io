@@ -6,28 +6,21 @@ home: true
 
 <section class="hero">
   <div class="hero-copy">
-    <h1>在二十五小时<svg aria-hidden="true" viewBox="0 0 410 14" preserveAspectRatio="none">
-      <path fill="currentColor" d="M3 12Q117 -1 298 3C357 4 382 7 406 10Q323 4 253 6Q135 5 3 12Z"/>
-      <path fill="currentColor" d="M30 12Q182 2 354 8Q180 5 30 12Z"/>
+    <h1>在二十五小时<svg class="seal" aria-hidden="true" viewBox="0 0 25 42">
+      <path fill="currentColor" d="M2 1 21 0 24 3 24.6 38 22 41.5 4.5 41 1 39 .5 5Z"/>
+      <path fill="none" stroke="white" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="m5 10 15-.6M12 17l1 2m-8 2 15-.4m-12 3.5 9-.2M8 27.5l9-.2m-10 3.5 11-.3-.1 5.6-10.7.1Z"/>
     </svg></h1>
-    <p class="hero-signature">by Lytion</p>
-    <p class="hero-intro">有时候，最难读懂的是上周自己写的代码。<br>趁我还记得，先把思路写在这儿。</p>
-    <nav class="subjects" aria-label="学习网站">
-      <a class="coding" href="{{ '/code-atelier/data-structures.html' | relative_url }}">
-        <svg aria-hidden="true"><use href="{{ '/assets/images/courses.svg' | relative_url }}#coding"/></svg>
-        编程训练
-      </a>
-      <a class="math" href="{{ '/code-atelier/discrete-math/' | relative_url }}">
-        <svg aria-hidden="true"><use href="{{ '/assets/images/courses.svg' | relative_url }}#math"/></svg>
-        离散数学
-      </a>
-      <a class="english" href="{{ '/cet6/' | relative_url }}">
-        <svg aria-hidden="true"><use href="{{ '/assets/images/courses.svg' | relative_url }}#english"/></svg>
-        英语六级
-      </a>
-    </nav>
-    <a class="hero-link" href="#latest">翻翻笔记 <span aria-hidden="true">↓</span></a>
+    <p>要是一天真有二十五个小时，我大概还是会熬夜。</p>
+    <a class="hero-link" href="#latest">翻翻笔记
+      <svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path d="M8 2v15m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.35" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    </a>
   </div>
+  <svg class="gulls" aria-hidden="true" viewBox="0 0 250 114" fill="currentColor">
+    <path d="M61 38q16-4 26 3 3-10 21-16-15 9-19 21-12-8-28-8Z"/>
+    <path opacity=".75" d="M157 60q10-6 23-3 1-8 12-14-9 9-10 18-11-4-25-1Z"/>
+    <path opacity=".55" d="M207 19q6 0 11 4 4-5 15-5-9 2-15 9-6-6-11-8Z"/>
+    <path opacity=".6" d="M104 86q8-3 15 0 3-5 13-6-9 3-12 9-8-4-16-3Z"/>
+  </svg>
 </section>
 
 <section class="post-list" id="latest" aria-label="文章列表" tabindex="-1">
@@ -37,11 +30,10 @@ home: true
   </div>
   {% for post in paginator.posts %}
   <article class="post-card">
-    <div class="post-date"><span>{{ post.date | date: "%d" }}</span>{{ post.date | date: "%Y.%m" }}</div>
+    <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}"><span>{{ post.date | date: "%d" }}</span>{{ post.date | date: "%Y.%m" }}</time>
     <div class="post-copy">
       <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
       {% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
-      {% if post.tags.size > 0 %}<div class="tags">{% for tag in post.tags %}<span>{{ tag }}</span>{% endfor %}</div>{% endif %}
     </div>
     <span class="post-arrow" aria-hidden="true">→</span>
   </article>

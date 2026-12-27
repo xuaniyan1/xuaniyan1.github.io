@@ -1,0 +1,14 @@
+{% comment %}Use the IDs Kramdown already assigned, including any duplicate-heading suffixes.{% endcomment %}
+{% assign sections = content | split: '<h2 id="' %}
+{% if sections.size > 3 %}
+<details class="post-contents">
+  <summary>本文目录<span>{{ sections.size | minus: 1 }} 节</span></summary>
+  <nav aria-label="本文目录">
+    {% for section in sections offset:1 %}
+      {% assign anchor = section | split: '"' | first %}
+      {% assign heading = section | split: '</h2>' | first | prepend: '<h2 id="' %}
+      <a href="#{{ anchor | escape_once }}">{{ heading | strip_html | strip | escape_once }}</a>
+    {% endfor %}
+  </nav>
+</details>
+{% endif %}

@@ -1,12 +1,17 @@
 ---
 layout: default
 ---
-<article class="article">
+<article class="article" id="post-top">
   <header class="article-header">
-    <p class="post-meta">{{ page.date | date: "%Y 年 %m 月 %d 日" }}</p>
-    <h1>{{ page.title }}</h1>
-    {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
-    {% if page.tags.size > 0 %}<div class="tags">{% for tag in page.tags %}<span>{{ tag }}</span>{% endfor %}</div>{% endif %}
+    <time class="post-meta" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y 年 %m 月 %d 日" }}</time>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="lead">{{ page.description | escape }}</p>{% endif %}
   </header>
+  {% include post-contents.html %}
   <div class="article-content">{{ content }}</div>
+  {% if page.tags.size > 0 %}<div class="tags">{% for tag in page.tags %}<span>{{ tag | escape }}</span>{% endfor %}</div>{% endif %}
+  <nav class="post-end" aria-label="读完这篇">
+    <a href="{{ '/' | relative_url }}#latest">← 所有文章</a>
+    <a href="#post-top">回到开头 ↑</a>
+  </nav>
 </article>

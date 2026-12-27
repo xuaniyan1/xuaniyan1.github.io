@@ -6,6 +6,8 @@
     <meta name="description" content="{{ page.description | default: site.description | escape }}">
     <meta name="theme-color" content="#eef8ff">
     <title>{% if page.title %}{{ page.title | escape }} — {% endif %}{{ site.title | escape }}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/plane.svg' | relative_url }}">
+    {% if page.home %}<link rel="preload" href="{{ '/assets/fonts/mashanzheng-title.ttf' | relative_url }}" as="font" type="font/ttf" crossorigin>{% endif %}
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
     {% if page.math %}
     <script>
@@ -36,21 +38,16 @@
   </head>
   <body{% if page.home %} class="home-page"{% endif %}>
     <header class="site-header">
-      <a class="brand" href="{{ '/' | relative_url }}" aria-label="返回首页">
-        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-          <circle cx="20" cy="20" r="19" fill="#e5f4ff"/>
-          <circle cx="26" cy="12" r="3" fill="#80badb"/>
-          <path d="m5 26 11-14 7 9 4-5 8 10" fill="white" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
-          <path d="m11 19 3 1 2-2 3 2 2-1M8 29h13m3 0h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-        </svg>
-        <span>{{ site.title }}</span>
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="Lytion · 返回首页">
+        <img src="{{ '/assets/images/plane.svg' | relative_url }}" width="35" height="35" alt="">
+        <span>Lytion</span>
       </a>
       <nav aria-label="主导航">
         <a href="{{ '/' | relative_url }}#latest">文章</a>
         <a href="{{ '/navigation/' | relative_url }}"{% if page.url == '/navigation/' %} aria-current="page"{% endif %}>目录</a>
-        <a href="{{ '/code-atelier/' | relative_url }}">学习主页</a>
         <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>关于</a>
-        <a class="github-link" href="https://github.com/xuaniyan1" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+        <a class="github-link" href="https://github.com/xuaniyan1" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        {% include study-menu.html %}
       </nav>
     </header>
     <main>{{ content }}</main>

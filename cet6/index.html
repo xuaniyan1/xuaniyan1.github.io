@@ -164,7 +164,15 @@ const pronunciationPreload=new Audio();
 pronunciationPreload.preload="auto";
 const synth=window.speechSynthesis;
 
-const mainCount=data[data.length-1][0];
+const mainWords=data.filter(row=>row[4]);
+function visibleWords(){
+  return $('mainOnly').checked?mainWords:data;
+}
+function resumeWord(){
+  // A hidden derivative shares its main word's number. Keep the saved audio ID intact.
+  return selectedWord&&$('mainOnly').checked?mainWords[selectedWord[0]-1]:selectedWord;
+}
+const mainCount=mainWords.length;
 for(let first=1;first<=mainCount;first+=50){
   const label=`第 ${Math.ceil(first/50)} 组 · ${first}–${Math.min(first+49,mainCount)}`;
   $('group').add(new Option(label,first));
@@ -204,9 +212,10 @@ function renderGroup(start){
   group.value=start;
   $('prevGroup').disabled=group.selectedIndex===0;
   $('nextGroup').disabled=group.selectedIndex===group.options.length-1;
-  current=data.filter(r=>r[0]>=start&&r[0]<start+50&&(!$('mainOnly').checked||r[4]));
+  current=visibleWords().filter(r=>r[0]>=start&&r[0]<start+50);
   $('count').textContent=current.length;
-  updateTrack(current.includes(selectedWord)?selectedWord:current[0]);
+  const resume=resumeWord();
+  updateTrack(current.includes(resume)?resume:current[0]);
   const list=$('list');
   list.replaceChildren();
   for(const row of current){
@@ -231,8 +240,9 @@ function renderGroup(start){
 function render(){
   stop();
   renderGroup(+$('group').value);
-  $('status').textContent=current.indexOf(selectedWord)>0
-    ?`可以从 ${selectedWord[1]} 继续。`
+  const resume=resumeWord();
+  $('status').textContent=current.indexOf(resume)>0
+    ?`可以从 ${resume[1]} 继续。`
     :'点单词听发音，或从本组第一个词开始听。';
 }
 function systemSpeak(text,lang,t){return new Promise(resolve=>{if(t!==token||!synth)return resolve(false);let u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=lang==="zh-CN"?0.9:+$("rate").value;let voices=synth.getVoices();let v=(lang!=="zh-CN"&&voices.find(v=>v.voiceURI===$("voice").value&&v.lang===lang))||voices.find(v=>v.lang===lang&&/natural|premium|enhanced|google/i.test(v.name))||voices.find(v=>v.lang===lang)||voices.find(v=>v.lang.startsWith(lang.split("-")[0]));if(v)u.voice=v;u.onend=()=>resolve(t===token);u.onerror=e=>{if(t===token)$('status').textContent='语音播放失败，请使用支持朗读的浏览器或安装对应系统语音。';resolve(false)};synth.speak(u)})}function loadVoices(){let sel=$("voice"),old=sel.value;sel.replaceChildren(new Option("自动选择", ""));if(!synth)return;for(const v of synth.getVoices().filter(v=>v.lang===$("accent").value))sel.add(new Option(v.name,v.voiceURI));if([...sel.options].some(o=>o.value===old))sel.value=old;}$("accent").onchange=()=>{stop();loadVoices()};if(synth){synth.addEventListener("voiceschanged",loadVoices);loadVoices()}function timeoutFetch(url,ms=6000){let c=new AbortController(),timer=setTimeout(()=>c.abort(),ms);return fetch(url,{signal:c.signal}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).finally(()=>clearTimeout(timer))}
@@ -300,7 +310,7 @@ async function speak(text,lang,t){
 }
 $("sourceMode").onchange=stop;
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-async function run(scope,rowToPlay=selectedWord){
+async function run(scope,rowToPlay=resumeWord()){
   stop();
   const t=token;
   if(!synth&&$("sourceMode").value==="system"){
@@ -309,11 +319,7 @@ async function run(scope,rowToPlay=selectedWord){
   }
 
   const wholeBook=scope==="all";
-  if(wholeBook){
-    $("mainOnly").checked=false;
-    renderGroup(groupStart(rowToPlay||data[0]));
-  }
-  const queue=wholeBook?data:current;
+  const queue=wholeBook?visibleWords():current;
   let start=Math.max(0,queue.indexOf(rowToPlay));
   activeScope=scope;
   try{

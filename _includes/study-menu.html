@@ -1,0 +1,47 @@
+<details class="study-menu">
+  <summary>
+    <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+      <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+      <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+      <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+    </svg>
+    学习
+    <svg class="chevron" width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+  </summary>
+  <div class="study-links">
+    <a href="{{ '/code-atelier/data-structures.html' | relative_url }}">
+      <svg aria-hidden="true" width="19" height="19" class="coding"><use href="{{ '/assets/images/courses.svg' | relative_url }}#coding"/></svg>
+      编程训练
+    </a>
+    <a href="{{ '/code-atelier/discrete-math/' | relative_url }}">
+      <svg aria-hidden="true" width="19" height="19" class="math"><use href="{{ '/assets/images/courses.svg' | relative_url }}#math"/></svg>
+      离散数学
+    </a>
+    <a href="{{ '/cet6/' | relative_url }}">
+      <svg aria-hidden="true" width="19" height="19" class="english"><use href="{{ '/assets/images/courses.svg' | relative_url }}#english"/></svg>
+      英语六级
+    </a>
+    <a class="study-home" href="{{ '/code-atelier/' | relative_url }}">
+      学习主页
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+    </a>
+  </div>
+</details>
+<script>
+  (() => {
+    const menu = document.querySelector('.study-menu');
+    const closeOutside = event => {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    };
+    document.addEventListener('click', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+    window.addEventListener('pagehide', () => { menu.open = false; });
+  })();
+</script>
